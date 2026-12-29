@@ -1,13 +1,17 @@
 import express from 'express'
+import path from 'path';
+import genresRouter from './routes/genresRouter.js';
+
 const app = express()
+const PORT = 3000
 
+app.set('views', path.join(import.meta.dirname, 'views'))
+app.set('view engine', 'ejs')
+app.use(express.urlencoded({ extended: true }));
+app.use(express.static(path.join(import.meta.dirname, 'public')))
 
-app.get('/', (req, res) => {
+app.get('/', genresRouter)
 
-    console.log("hello")
-    res.send("hello")
-})
-
-app.listen(3000, () => {
+app.listen(PORT, () => {
     console.log("server running...")
 })
