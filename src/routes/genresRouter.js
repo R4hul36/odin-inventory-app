@@ -1,8 +1,9 @@
 import { Router } from "express";
-import { getGenres } from "../controllers/genresController.js";
+import { getGenreInfo, getGenres } from "../controllers/genresController.js";
 
 const genresRouter = Router()
 
 genresRouter.get('/', getGenres)
+genresRouter.get('/genre/:id', getGenreInfo)
 
 export default genresRouter
