@@ -1,4 +1,4 @@
-import { getBooksAndAuthors } from "../db/books.js";
+import { getBooks } from "../db/books.js";
 import { getAllGenres } from "../db/genres.js";
 
 async function getGenres (req, res) {
@@ -8,9 +8,9 @@ async function getGenres (req, res) {
 }
 
 async function getGenreInfo (req, res) {
-    const bookInfo = getBooksAndAuthors(req.params.id)
-    console.log(req.params.id)
-    res.send('<h1> hii </h1>')
+    const booksInfo = await getBooks(req.params.id)
+    console.log(booksInfo)
+    res.render('genre', {booksInfo})
 }
 
 export {getGenres, getGenreInfo}
