@@ -1,6 +1,7 @@
 import express from 'express'
 import path from 'path';
 import genresRouter from './routes/genresRouter.js';
+import booksRouter from './routes/booksRouter.js';
 
 const app = express()
 const PORT = 3000
@@ -11,6 +12,8 @@ app.use(express.urlencoded({ extended: true }));
 app.use(express.static(path.join(import.meta.dirname, 'public')))
 
 app.use('/', genresRouter)
+app.use('/', booksRouter)
+
 
 app.listen(PORT, () => {
     console.log("server running...")
