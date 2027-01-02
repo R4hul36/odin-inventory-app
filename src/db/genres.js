@@ -5,4 +5,9 @@ async function getAllGenres () {
     return rows
 }
 
-export {getAllGenres}
+async function checkGenreExists (id) {
+    const SQL = "SELECT * FROM genres WHERE genre_id = $1"
+    const {rows} = await pool.query(SQL, [id])
+}
+
+export {getAllGenres, checkGenreExists}
