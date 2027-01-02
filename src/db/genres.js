@@ -8,6 +8,7 @@ async function getAllGenres () {
 async function checkGenreExists (id) {
     const SQL = "SELECT * FROM genres WHERE genre_id = $1"
     const {rows} = await pool.query(SQL, [id])
+    return rows
 }
 
 export {getAllGenres, checkGenreExists}

@@ -9,14 +9,16 @@ async function getGenres (req, res) {
 
 async function getGenreInfo (req, res, next) {
     const genre = await checkGenreExists(req.params.id)
-    if(!genre) {
+    if(genre.length === 0) {
         const err = new Error ("Genre doesn't exist")
+        err.statusCode = 404
         return next(err)
     }
-
+    console.log(genre)
     const booksInfo = await getBooks(req.params.id)
     console.log(booksInfo)
-    res.render('genre', {booksInfo})
+    const genreName = genre[0].genre_name
+    res.render('genre', {genreName, booksInfo})
 }
 
 

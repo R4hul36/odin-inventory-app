@@ -5,6 +5,6 @@ export function handleErrors (err, req, res, next) {
 
     res.status(statusCode).render('error',{
         statusCode,
-        message: statusCode === 404 ? 'Page not found' : 'Something went wrong'
+        message: statusCode === 500 ? 'Something went wrong' : err.message
     })
 }
